@@ -1,0 +1,219 @@
+/* ========== PREMIUM DESIGN SYSTEM ========== */
+:root {
+  /* PRIMARY PALETTE - Educational Blues & Violets */
+  --primary-dark: #1e3a8a;      /* Deep Blue */
+  --primary: #2563eb;            /* Bright Blue */
+  --primary-light: #3b82f6;      /* Light Blue */
+  --primary-lighter: #60a5fa;    /* Lighter Blue */
+  --primary-pale: #dbeafe;       /* Very Light Blue */
+
+  /* SECONDARY PALETTE - Vibrant Accents */
+  --secondary: #7c3aed;          /* Violet */
+  --secondary-light: #a78bfa;    /* Light Violet */
+  --secondary-pale: #ede9fe;     /* Very Light Violet */
+
+  /* ACCENT COLORS */
+  --success: #10b981;            /* Green */
+  --warning: #f59e0b;            /* Amber */
+  --danger: #ef4444;             /* Red */
+  --info: #06b6d4;               /* Cyan */
+
+  /* NEUTRAL PALETTE */
+  --neutral-900: #0f172a;        /* Almost Black */
+  --neutral-800: #1e293b;        /* Dark Grey */
+  --neutral-700: #334155;        /* Grey */
+  --neutral-600: #475569;        /* Medium Grey */
+  --neutral-500: #64748b;        /* Light Grey */
+  --neutral-400: #94a3b8;        /* Lighter Grey */
+  --neutral-300: #cbd5e1;        /* Very Light Grey */
+  --neutral-200: #e2e8f0;        /* Almost White */
+  --neutral-100: #f1f5f9;        /* Off White */
+  --white: #ffffff;
+
+  /* BACKGROUNDS */
+  --bg-primary: #f8fafc;         /* Soft Background */
+  --bg-secondary: #f1f5f9;       /* Lighter Background */
+  --bg-tertiary: #e2e8f0;        /* Light Grey Background */
+
+  /* SHADOWS */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.15);
+
+  /* GRADIENTS */
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  --gradient-cool: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+
+  /* SPACING */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  /* BORDER RADIUS */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* TYPOGRAPHY */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Poppins', 'Inter', system-ui, sans-serif;
+
+  /* Z-INDEX */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal: 400;
+  --z-tooltip: 500;
+  --z-notification: 600;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--neutral-800);
+  line-height: 1.6;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-400);
+}
+
+/* ========== TEXT SELECTION ========== */
+::selection {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* ========== FOCUS STYLES ========== */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ========== APP LAYOUTS ========== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-primary);
+}
+
+/* Teacher Layout */
+.teacher-layout {
+  flex-direction: row;
+}
+
+.teacher-layout .main-content {
+  flex: 1;
+  margin-left: 280px;
+  overflow-y: auto;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: calc(var(--z-sticky) - 1);
+  background: white;
+  border: 1px solid var(--neutral-300);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.2s;
+}
+
+.sidebar-toggle:hover {
+  background: var(--neutral-100);
+}
+
+/* Student Layout */
+.student-layout {
+  flex-direction: column;
+  position: relative;
+}
+
+.student-layout .main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 100px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+  .teacher-layout .main-content {
+    margin-left: 0;
+  }
+
+  .sidebar-toggle {
+    display: block;
+  }
+
+  .student-layout .main-content {
+    padding-bottom: 100px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .sidebar-toggle {
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    font-size: 18px;
+  }
+
+  .student-layout .main-content {
+    padding-bottom: 80px;
+  }
+}
+
+

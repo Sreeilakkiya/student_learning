@@ -1,0 +1,160 @@
+/* STUDENT BOTTOM NAVIGATION STYLES */
+
+.student-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--neutral-200);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  z-index: var(--z-sticky);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--neutral-600);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  color: var(--primary-600);
+}
+
+.nav-item.active {
+  color: var(--primary-600);
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-600));
+  border-radius: 0 0 2px 2px;
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.nav-icon {
+  font-size: 24px;
+  transition: transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.nav-item.active .nav-icon {
+  animation: bounce-nav 0.4s ease-out;
+}
+
+@keyframes bounce-nav {
+  0% {
+    transform: scale(0.8);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nav-label {
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  transition: all 0.3s;
+}
+
+.nav-item:hover .nav-label {
+  font-weight: 600;
+}
+
+/* Desktop hidden */
+@media (min-width: 769px) {
+  .student-nav {
+    display: none;
+  }
+}
+
+/* Tablet and Mobile */
+@media (max-width: 768px) {
+  .nav-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .nav-item {
+    padding: 10px 12px;
+    gap: 2px;
+  }
+
+  .nav-icon {
+    font-size: 22px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .nav-item {
+    padding: 8px 8px;
+    gap: 2px;
+  }
+
+  .nav-icon {
+    font-size: 20px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-label {
+    font-size: 9px;
+    display: none;
+  }
+
+  .nav-item.active .nav-label {
+    display: block;
+  }
+}

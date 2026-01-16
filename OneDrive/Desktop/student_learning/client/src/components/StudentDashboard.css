@@ -1,0 +1,572 @@
+/* STUDENT DASHBOARD STYLES - PREMIUM GAMIFIED EXPERIENCE */
+
+.student-dashboard {
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  min-height: 100vh;
+}
+
+/* Welcome Section */
+.welcome-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.welcome-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-700) 100%);
+  color: white;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-content h1 {
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.welcome-content p {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+.welcome-animation {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+}
+
+.floating-shape {
+  position: absolute;
+  animation: float-shape 3s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.shape-1 {
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  animation-delay: 0.5s;
+}
+
+.shape-3 {
+  animation-delay: 1s;
+}
+
+@keyframes float-shape {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.1);
+  }
+}
+
+/* User Stats Bar */
+.user-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-item {
+  background: white;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  transition: all 0.3s;
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  font-size: 28px;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 12px;
+  color: var(--neutral-500);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-600);
+}
+
+/* XP Circle */
+.xp-stat {
+  justify-content: center;
+}
+
+.xp-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.xp-circle {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.xp-bg {
+  fill: none;
+  stroke: var(--neutral-200);
+  stroke-width: 8;
+}
+
+.xp-fill {
+  fill: none;
+  stroke: url(#xpGradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.xp-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.xp-label {
+  margin: 0;
+  font-size: 11px;
+  color: var(--neutral-500);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.xp-value {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-600);
+}
+
+/* Sections */
+.section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-header h2 {
+  margin: 0;
+  color: var(--neutral-900);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.view-all {
+  color: var(--primary-600);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.view-all:hover {
+  color: var(--primary-700);
+  transform: translateX(4px);
+}
+
+/* Lessons Grid */
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.lesson-card {
+  position: relative;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.lesson-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-info));
+}
+
+.lesson-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-300);
+}
+
+.lesson-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.lesson-header h3 {
+  margin: 0 0 8px 0;
+  color: var(--neutral-900);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lesson-subject {
+  display: inline-block;
+  background: var(--primary-50);
+  color: var(--primary-600);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.lesson-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.lesson-duration {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.lesson-btn {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lesson-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.lesson-points {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent-warning-light);
+  color: var(--accent-warning);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Learning Path */
+.learning-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.course-card {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  transition: all 0.3s;
+  border-left: 4px solid var(--primary-500);
+}
+
+.course-card:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.course-icon {
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.course-info {
+  flex: 1;
+}
+
+.course-info h3 {
+  margin: 0 0 4px 0;
+  color: var(--neutral-900);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.course-lessons {
+  margin: 0;
+  color: var(--neutral-500);
+  font-size: 13px;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 180px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--neutral-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-400), var(--accent-info));
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-600);
+  min-width: 45px;
+  text-align: right;
+}
+
+.course-status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 12px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.course-status.in-progress {
+  background: var(--accent-info-light);
+  color: var(--accent-info);
+}
+
+.course-status.upcoming {
+  background: var(--neutral-200);
+  color: var(--neutral-600);
+}
+
+.course-status.completed {
+  background: var(--accent-success-light);
+  color: var(--accent-success);
+}
+
+/* Badges Section */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.badge-item {
+  position: relative;
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.badge-item.unlocked {
+  border-color: var(--accent-warning);
+}
+
+.badge-item.unlocked:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.badge-item.locked {
+  opacity: 0.6;
+  border-color: var(--neutral-300);
+}
+
+.badge-circle {
+  font-size: 48px;
+  margin-bottom: var(--spacing-sm);
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.badge-item.unlocked .badge-circle {
+  animation: bounce 0.6s ease-out;
+}
+
+.badge-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.badge-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 16px;
+}
+
+@keyframes bounce {
+  0% { transform: scale(0) rotate(-180deg); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Quick Actions */
+.quick-actions-student {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.action-btn {
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  color: white;
+  border: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-md);
+}
+
+.action-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .student-dashboard {
+    padding: var(--spacing-md);
+  }
+
+  .welcome-card {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-lg);
+  }
+
+  .welcome-animation {
+    position: relative;
+    right: auto;
+    transform: none;
+    margin-top: var(--spacing-md);
+  }
+
+  .welcome-content h1 {
+    font-size: 24px;
+  }
+
+  .user-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .course-card {
+    flex-wrap: wrap;
+  }
+
+  .progress-container {
+    width: 100%;
+    margin-top: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .student-dashboard {
+    padding: var(--spacing-sm);
+  }
+
+  .welcome-card {
+    padding: var(--spacing-md);
+  }
+
+  .welcome-content h1 {
+    font-size: 20px;
+  }
+
+  .user-stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .lessons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .badges-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quick-actions-student {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+  }
+}
